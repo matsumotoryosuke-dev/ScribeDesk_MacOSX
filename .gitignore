@@ -1,0 +1,25 @@
+# dependencies
+node_modules
+
+# logs
+*.log
+
+# next.js
+.next
+next-env.d.ts
+
+# build
+/app
+dist
+ScribeDesk.app
+
+# python
+venv
+.venv
+__pycache__
+*.pyc
+
+# secrets
+.env
+.DS_Store
+Thumbs.db

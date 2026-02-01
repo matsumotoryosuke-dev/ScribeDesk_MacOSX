@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font imports */
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/700.css';
+@import '@fontsource/eb-garamond/400.css';
+@import '@fontsource/eb-garamond/500.css';
+@import '@fontsource/eb-garamond/600.css';
+@import '@fontsource/noto-serif-jp/400.css';
+@import '@fontsource/noto-serif-jp/500.css';
+@import '@fontsource/noto-serif-jp/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-paper-100 text-ink-primary font-body;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+  }
+
+  /* Dark mode base */
+  .dark body {
+    @apply bg-dark-bg text-dark-text;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-paper-200;
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    @apply bg-dark-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-paper-400 rounded-full;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-dark-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-muted;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-muted;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-accent-gold/30 text-ink-primary;
+  }
+
+  .dark ::selection {
+    @apply bg-accent-gold/30 text-dark-text;
+  }
+}
+
+@layer components {
+
+  /* Script segment card */
+  .script-segment {
+    @apply bg-paper-50 rounded-script shadow-script p-4 border border-paper-300;
+    @apply transition-all duration-200;
+  }
+
+  .script-segment:hover {
+    @apply shadow-script-hover border-paper-400;
+  }
+
+  .script-segment.active {
+    @apply border-accent-gold bg-accent-gold/5;
+  }
+
+  /* Speaker label */
+  .speaker-label {
+    @apply text-script-speaker uppercase tracking-wider;
+    @apply px-2 py-0.5 rounded-sm;
+  }
+
+  /* Timestamp */
+  .timestamp {
+    @apply text-script-timestamp font-mono text-ink-muted;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply font-heading text-script-heading text-ink-primary;
+    @apply border-b-2 border-accent-gold pb-2 mb-4;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply bg-accent-gold text-ink-primary font-bold;
+    @apply px-4 py-2 rounded-script;
+    @apply hover:bg-accent-goldDark transition-colors;
+    @apply focus:outline-none focus:ring-2 focus:ring-accent-gold/50;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply bg-paper-200 text-ink-primary font-medium;
+    @apply px-4 py-2 rounded-script border border-paper-400;
+    @apply hover:bg-paper-300 transition-colors;
+    @apply focus:outline-none focus:ring-2 focus:ring-ink-muted/30;
+  }
+
+  .dark .btn-secondary {
+    @apply bg-dark-surface text-dark-text border-dark-border;
+    @apply hover:bg-dark-elevated;
+  }
+
+  /* Icon button */
+  .btn-icon {
+    @apply p-2 rounded-script;
+    @apply text-ink-secondary hover:text-ink-primary;
+    @apply hover:bg-paper-200 transition-colors;
+    @apply focus:outline-none focus:ring-2 focus:ring-accent-gold/30;
+  }
+
+  .dark .btn-icon {
+    @apply text-dark-muted hover:text-dark-text;
+    @apply hover:bg-dark-surface;
+  }
+
+  /* Summary card */
+  .summary-card {
+    @apply bg-paper-50 border-l-4 border-accent-burgundy;
+    @apply p-4 rounded-r-script shadow-script;
+  }
+
+  .dark .summary-card {
+    @apply bg-dark-surface;
+  }
+
+  /* Waveform container */
+  .waveform-container {
+    @apply bg-paper-50 rounded-script shadow-script;
+    @apply border border-paper-300 p-4;
+  }
+
+  .dark .waveform-container {
+    @apply bg-dark-surface border-dark-border shadow-none;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    @apply bg-paper-50 border-r border-paper-300;
+    @apply h-full overflow-y-auto;
+  }
+
+  .dark .sidebar {
+    @apply bg-dark-surface border-dark-border;
+  }
+
+  /* Project item */
+  .project-item {
+    @apply px-4 py-3 border-b border-paper-200;
+    @apply hover:bg-paper-100 cursor-pointer;
+    @apply transition-colors;
+  }
+
+  .dark .project-item {
+    @apply border-dark-border;
+    @apply hover:bg-dark-elevated;
+  }
+
+  .project-item.active {
+    @apply bg-accent-gold/10 border-l-2 border-l-accent-gold;
+  }
+
+  .dark .project-item.active {
+    @apply bg-accent-gold/20;
+  }
+
+  /* Recording indicator */
+  .recording-dot {
+    @apply w-3 h-3 rounded-full bg-red-500;
+    animation: pulse-recording 1.5s infinite;
+  }
+
+  @keyframes pulse-recording {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  /* Edit mode */
+  .edit-mode {
+    @apply outline-none border border-accent-gold rounded-sm px-1;
+    @apply bg-accent-gold/5;
+  }
+
+  /* Transcript text */
+  .transcript-text {
+    @apply text-script-body text-ink-primary leading-relaxed;
+  }
+
+  .transcript-text:before {
+    content: '「';
+    @apply text-ink-muted;
+  }
+
+  .transcript-text:after {
+    content: '」';
+    @apply text-ink-muted;
+  }
+
+  /* English mode - no quotes */
+  .transcript-text.en:before,
+  .transcript-text.en:after {
+    content: '';
+  }
+}
+
+@layer utilities {
+
+  /* Drag region for window */
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+}
